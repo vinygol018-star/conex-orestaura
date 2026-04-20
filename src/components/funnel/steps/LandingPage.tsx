@@ -41,10 +41,6 @@ export default function LandingPage() {
           INICIAR TESTE GRÁTIS!
         </Button>
       </div>
-
-      <footer className="pt-12 text-gray-400 text-sm">
-        Feito com o XQuiz
-      </footer>
     </div>
   );
 }
