@@ -17,8 +17,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
   
-  // Updated total steps: 23 (landing + 21 steps + sales)
-  const totalSteps = 23; 
+  const totalSteps = 26; 
 
   const nextStep = () => {
     setStep((prev) => Math.min(prev + 1, totalSteps - 1));

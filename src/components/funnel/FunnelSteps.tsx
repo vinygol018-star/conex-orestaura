@@ -32,7 +32,7 @@ export default function FunnelSteps() {
       />;
       case 4: return <QuestionPage 
         question="Você já tentou alguma dessas soluções para melhorar seu casamento?" 
-        options={["Já tentei conversar, mas não melhorou", "Já tentamos procurar ajuda e aconselhamento", "Nunca tentamos nada, ele não da brechas", "Não sei mais o que fazer"]} 
+        options={["Já tentei conversar, mas não melhorou", "Já tenteim procurar ajuda e aconselhamento", "Nunca tentamos nada, ele não da brechas", "Não sei mais o que fazer"]} 
       />;
       case 5: return <ContentPage />;
       case 6: return <MultiSelectPage 
@@ -47,8 +47,6 @@ export default function FunnelSteps() {
           "Ele não me escuta"
         ]}
       />;
-      
-      // New steps added based on the request
       case 7: return <QuestionPage 
         question="Algum de vocês já pensou em desistir do casamento?" 
         options={["Sim, isso é muito triste", "Sim, mas ainda quero lutar por ele", "Não, mas às vezes me sinto desanimada", "Não, nosso casamento está firmado na Rocha!"]} 
@@ -122,13 +120,40 @@ export default function FunnelSteps() {
         subtitle="Seja sincera, estamos preparando algo que pode mudar seu casamento."
         options={["Que seja prático e simples de fazer", "Que esteja de acordo com princípios bíblicos", "Que restaure o meu casamento e deixe ele blindado", "Que não seja caro"]} 
       />;
-
-      // Final processing steps
       case 18: return <LoadingPage progress={88} text="Analisando... Estamos analisando suas respostas..." />;
       case 19: return <ResultPage />;
-      case 20: return <TransitionPage />;
-      case 21: return <LoadingPage progress={90} text="Preparando... Estamos preparando seu guia exclusivo..." />;
-      case 22: return <SalesPage />;
+      
+      case 20: return <QuestionPage 
+        question="Você está disposta e 100% comprometida em aplicar o guia prático para se tornar a mulher sábia de provérbios e edificar o seu lar?" 
+        options={[
+          "Sim, se essa é a vontade de Deus pra mim!",
+          "Eu sei que é o que eu preciso fazer agora!",
+          "Vou fazer o que for preciso pelo meu casamento!",
+          "Não sei, mas preciso tentar!"
+        ]} 
+      />;
+      case 21: return <QuestionPage 
+        question="Você prefere aprender como melhorar seu relacionamento com vídeos, áudios ou leitura?" 
+        options={[
+          "Áudio/Vídeo",
+          "Leituras práticas",
+          "Os dois"
+        ]} 
+      />;
+      case 22: return <QuestionPage 
+        question="Você acredita que se tornando uma mulher mais confiante e segura irá conseguir edificar o seu lar?" 
+        subtitle="&quot;A mulher sábia edifica o lar&quot; é um versículo bíblico de Provérbios 14:1."
+        options={[
+          "Sim, preciso melhorar minha autoestima e confiança para mudar meu casamento",
+          "Mesmo meu marido sendo difícil, pra Deus tudo é possível",
+          "Sim, eu CREIO",
+          "Não sei, mas preciso tentar!"
+        ]} 
+      />;
+
+      case 23: return <TransitionPage />;
+      case 24: return <LoadingPage progress={90} text="Preparando... Estamos preparando seu guia exclusivo..." />;
+      case 25: return <SalesPage />;
       default: return <LandingPage />;
     }
   };
