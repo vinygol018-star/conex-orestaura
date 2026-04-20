@@ -13,7 +13,7 @@ import SalesPage from './steps/SalesPage';
 import ProgressBar from './ProgressBar';
 
 export default function FunnelSteps() {
-  const { step } = useQuiz();
+  const { step, totalSteps } = useQuiz();
 
   const renderStep = () => {
     switch (step) {
@@ -35,12 +35,100 @@ export default function FunnelSteps() {
         options={["Já tentei conversar, mas não melhorou", "Já tentamos procurar ajuda e aconselhamento", "Nunca tentamos nada, ele não da brechas", "Não sei mais o que fazer"]} 
       />;
       case 5: return <ContentPage />;
-      case 6: return <MultiSelectPage />;
-      case 7: return <LoadingPage progress={88} text="Analisando... Estamos analisando suas respostas..." />;
-      case 8: return <ResultPage />;
-      case 9: return <TransitionPage />;
-      case 10: return <LoadingPage progress={90} text="Preparando... Estamos preparando seu guia exclusivo..." />;
-      case 11: return <SalesPage />;
+      case 6: return <MultiSelectPage 
+        question="Como você descreveria seu casamento hoje?"
+        options={[
+          "Falta diálogo",
+          "Há frieza e distanciamento, especialmente do seu marido",
+          "Dúvidas sobre a fidelidade do cônjuge",
+          "Sentimento que ele não me prioriza",
+          "Sinto que estou enfrentando tudo sozinha, sem apoio",
+          "Temos dificuldades em resolver os conflitos que surgem",
+          "Ele não me escuta"
+        ]}
+      />;
+      
+      // New steps added based on the request
+      case 7: return <QuestionPage 
+        question="Algum de vocês já pensou em desistir do casamento?" 
+        options={["Sim, isso é muito triste", "Sim, mas ainda quero lutar por ele", "Não, mas às vezes me sinto desanimada", "Não, nosso casamento está firmado na Rocha!"]} 
+      />;
+      case 8: return <QuestionPage 
+        question="Como está a comunicação entre vocês?" 
+        options={["Conversamos apenas o necessário", "Tentamos conversar, mas sempre acaba em discussão", "Praticamente não nos falamos mais", "Ainda conseguimos conversar"]} 
+      />;
+      case 9: return <MultiSelectPage 
+        question="Como você descreveria seu casamento hoje?" 
+        subtitle="Selecione quantas opções forem necessárias!"
+        options={[
+          "Falta diálogo",
+          "Há frieza e distanciamento, especialmente do seu marido",
+          "Dúvidas sobre a fidelidade do cônjuge",
+          "Sentimento que ele não me prioriza",
+          "Sinto que estou enfrentando tudo sozinha, sem apoio",
+          "Temos dificuldades em resolver os conflitos que surgem",
+          "Ele não me escuta"
+        ]}
+        cta="Continuar"
+      />;
+      case 10: return <ContentPage 
+        headline="Estes problemas podem levar qualquer casamento ao adultério e divórcio..."
+        text="Estudos mostram que até 65% dos homens e 55% das mulheres já foram infiéis, e a desconexão conjugal cresce, especialmente em casamentos com menos de cinco anos. Priorizar Deus e fortalecer o relacionamento são essenciais para evitar essas estatísticas."
+        cta="Continuar"
+      />;
+      case 11: return <QuestionPage 
+        question="Ele ameaça sair de casa, ou de fato, já saiu?" 
+        options={["Não, mas já percebi esse desejo nele", "Não", "Já sim, e isso me deixa desesperada"]} 
+      />;
+      case 12: return <QuestionPage 
+        question="Houve traição ou desconfiança por alguma das partes?" 
+        options={["Que eu saiba não, mas não ponho a mão no fogo por ninguém", "Tenho certeza que não, ele não faria isso", "Eu já cometi adultério", "Ele já me traiu"]} 
+      />;
+      case 13: return <QuestionPage 
+        question="Você percebe alguma perspectiva de melhora daqui para frente?" 
+        options={["Não, tenho medo do futuro incerto", "Simplesmente não sei o que fazer", "Acho que preciso melhorar como mulher", "Sei que nada é impossível e que tudo vai melhorar"]} 
+      />;
+      case 14: return <ContentPage 
+        headline="⏳ Quanto mais o tempo passa, mais difícil fica..."
+        text="Cada dia sem resolver os conflitos é um tijolo a mais no muro que separa vocês. A mágoa cresce, a comunicação enfraquece e o coração se endurece. Se não enfrentarem isso agora, pode ser tarde demais. Não deixem o amor de vocês virar apenas lembrança—lutem por ele hoje! ❤️"
+        cta="PRECISO RESOLVER ISSO AGORA!"
+      />;
+      case 15: return <MultiSelectPage 
+        question="Qual aspecto você gostaria de trabalhar no seu casamento?" 
+        subtitle="Precisamos preparar o plano de ação ideal para o seu caso."
+        options={[
+          "Gostaria que meu marido me priorizasse e cuidasse de mim",
+          "Quero que ele sinta mais saudades de mim",
+          "Quero uma comunicação leve, clara e honesta",
+          "Quero renovar a confiança um no outro",
+          "Apoio incondicional do meu marido",
+          "Sinto que estou enfrentando tudo sozinha, sem apoio",
+          "Dificuldades em resolver os conflitos que surgem",
+          "Ele não me escuta",
+          "Quero que ele coloque o relacionamento em primeiro lugar",
+          "União baseada nos princípios de Deus",
+          "Atmosfera de paz, livre de rancores",
+          "Não ter medo de ser abandonada por ele"
+        ]}
+        cta="QUERO MEU CASAMENTO RESTAURADO POR DEUS!"
+      />;
+      case 16: return <QuestionPage 
+        question="Você sabia que existe um Guia Prático dentro da bíblia junto com o poder da oração que pode restaurar o seu casamento em alguns dias?" 
+        subtitle="Mesmo que ele esteja desgastado e próximo do divórcio..."
+        options={["Não sabia, mas preciso muito disso", "Sim, e quero seguir esses princípios", "Já ouvi falar, mas não sei como aplicar"]} 
+      />;
+      case 17: return <QuestionPage 
+        question="O que você considera mais importante no seu material prático?" 
+        subtitle="Seja sincera, estamos preparando algo que pode mudar seu casamento."
+        options={["Que seja prático e simples de fazer", "Que esteja de acordo com princípios bíblicos", "Que restaure o meu casamento e deixe ele blindado", "Que não seja caro"]} 
+      />;
+
+      // Final processing steps
+      case 18: return <LoadingPage progress={88} text="Analisando... Estamos analisando suas respostas..." />;
+      case 19: return <ResultPage />;
+      case 20: return <TransitionPage />;
+      case 21: return <LoadingPage progress={90} text="Preparando... Estamos preparando seu guia exclusivo..." />;
+      case 22: return <SalesPage />;
       default: return <LandingPage />;
     }
   };
@@ -48,10 +136,13 @@ export default function FunnelSteps() {
   return (
     <div className="min-h-screen bg-white flex justify-center">
       <div className="w-full max-w-[480px] min-h-screen relative flex flex-col">
-        {step > 0 && step < 11 && <ProgressBar />}
+        {step > 0 && step < totalSteps - 1 && <ProgressBar />}
         <main className="flex-1 flex flex-col p-6 pt-12 animate-fade-in-up">
           {renderStep()}
         </main>
+        <footer className="py-8 text-center text-gray-400 text-sm font-medium tracking-wide">
+          Feito com o XQuiz
+        </footer>
       </div>
     </div>
   );

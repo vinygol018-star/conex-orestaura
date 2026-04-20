@@ -5,19 +5,21 @@ import { useQuiz } from '@/context/QuizContext';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 
-export default function MultiSelectPage() {
+interface MultiSelectPageProps {
+  question: string;
+  subtitle?: string;
+  options: string[];
+  cta?: string;
+}
+
+export default function MultiSelectPage({ 
+  question, 
+  subtitle = "Selecione quantas opções forem necessárias!", 
+  options,
+  cta = "Continuar"
+}: MultiSelectPageProps) {
   const { setAnswer, nextStep } = useQuiz();
   const [selected, setSelected] = useState<string[]>([]);
-
-  const options = [
-    "Falta diálogo",
-    "Há frieza e distanciamento, especialmente do seu marido",
-    "Dúvidas sobre a fidelidade do cônjuge",
-    "Sentimento que ele não me prioriza",
-    "Sinto que estou enfrentando tudo sozinha, sem apoio",
-    "Temos dificuldades em resolver os conflitos que surgem",
-    "Ele não me escuta"
-  ];
 
   const toggleOption = (option: string) => {
     setSelected(prev => 
@@ -26,7 +28,7 @@ export default function MultiSelectPage() {
   };
 
   const handleContinue = () => {
-    setAnswer("Como você descreveria seu casamento hoje?", selected);
+    setAnswer(question, selected);
     nextStep();
   };
 
@@ -34,9 +36,9 @@ export default function MultiSelectPage() {
     <div className="flex-1 flex flex-col space-y-6 pt-6 pb-10">
       <div className="space-y-2">
         <h2 className="font-headline font-semibold text-2xl leading-tight text-[#111111]">
-          Como você descreveria seu casamento hoje?
+          {question}
         </h2>
-        <p className="text-primary font-medium">Selecione quantas opções forem necessárias!</p>
+        <p className="text-primary font-medium">{subtitle}</p>
       </div>
 
       <div className="flex flex-col space-y-3">
@@ -71,7 +73,7 @@ export default function MultiSelectPage() {
           disabled={selected.length === 0}
           className="w-full py-7 text-lg font-bold rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-lg disabled:opacity-50"
         >
-          Continuar
+          {cta}
         </Button>
       </div>
     </div>

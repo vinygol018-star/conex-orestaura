@@ -6,9 +6,10 @@ import { useQuiz } from '@/context/QuizContext';
 interface QuestionPageProps {
   question: string;
   options: string[];
+  subtitle?: string;
 }
 
-export default function QuestionPage({ question, options }: QuestionPageProps) {
+export default function QuestionPage({ question, options, subtitle }: QuestionPageProps) {
   const { setAnswer, nextStep } = useQuiz();
 
   const handleSelect = (option: string) => {
@@ -22,6 +23,11 @@ export default function QuestionPage({ question, options }: QuestionPageProps) {
         <h2 className="font-headline font-semibold text-2xl leading-tight text-[#111111]">
           {question}
         </h2>
+        {subtitle && (
+          <p className="text-gray-500 text-lg leading-relaxed">
+            {subtitle}
+          </p>
+        )}
         <div className="h-1 w-12 bg-primary rounded-full" />
       </div>
 
