@@ -9,9 +9,16 @@ interface ContentPageProps {
   text?: string;
   cta?: string;
   imageUrl?: string;
+  imagePlacement?: 'middle' | 'bottom';
 }
 
-export default function ContentPage({ headline, text, cta = "Continuar", imageUrl }: ContentPageProps) {
+export default function ContentPage({ 
+  headline, 
+  text, 
+  cta = "Continuar", 
+  imageUrl,
+  imagePlacement = 'middle'
+}: ContentPageProps) {
   const { nextStep } = useQuiz();
 
   const renderTextContent = () => {
@@ -42,7 +49,25 @@ export default function ContentPage({ headline, text, cta = "Continuar", imageUr
       );
     }
 
-    // Caso com texto personalizado e imagem (insere a imagem após a primeira sentença)
+    // Caso com imagem no final
+    if (imageUrl && imagePlacement === 'bottom') {
+      return (
+        <>
+          <p>{text}</p>
+          <div className="w-full py-4">
+            <img 
+              src={imageUrl} 
+              alt="Conteúdo Visual"
+              className="w-full h-auto object-cover rounded-2xl shadow-md"
+              style={{ maxWidth: '420px', margin: '0 auto', display: 'block' }}
+              data-ai-hint="marriage content"
+            />
+          </div>
+        </>
+      );
+    }
+
+    // Caso com imagem no meio (padrão para texto personalizado)
     if (imageUrl) {
       const parts = text.split('. ');
       if (parts.length > 1) {
@@ -64,7 +89,7 @@ export default function ContentPage({ headline, text, cta = "Continuar", imageUr
       }
     }
 
-    // Caso com texto personalizado sem imagem ou com texto curto
+    // Caso sem imagem ou com texto curto
     return <p>{text}</p>;
   };
 

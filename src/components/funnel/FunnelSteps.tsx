@@ -91,9 +91,11 @@ export default function FunnelSteps() {
         headline="⏳ Quanto mais o tempo passa, mais difícil fica..."
         text="Cada dia sem resolver os conflitos é um tijolo a mais no muro que separa vocês. A mágoa cresce, a comunicação enfraquece e o coração se endurece. Se não enfrentarem isso agora, pode ser tarde demais. Não deixem o amor de vocês virar apenas lembrança—lutem por ele hoje! ❤️"
         cta="PRECISO RESOLVER ISSO AGORA!"
+        imageUrl="https://i.postimg.cc/Vk63kF7G/modele-essa-imagem-202604270537.jpg"
+        imagePlacement="bottom"
       />;
       case 15: return <MultiSelectPage 
-        question="Qual aspecto você gostaria de trabalhar no seu casamento?" 
+        question="Qual aspectou você gostaria de trabalhar no seu casamento?" 
         subtitle="Precisamos preparar o plano de ação ideal para o seu caso."
         options={[
           "Gostaria que meu marido me priorizasse e cuidasse de mim",
