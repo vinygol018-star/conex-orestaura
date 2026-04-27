@@ -6,6 +6,12 @@
       "description": "Capa do Guia 21 Passos Bíblicos",
       "imageUrl": "https://i.postimg.cc/Hkb2p1pp/Chat-GPT-Image-27-de-abr-de-2026-04-58-46.png",
       "imageHint": "bible guide"
+    },
+    {
+      "id": "banner-topo",
+      "description": "Banner principal do topo",
+      "imageUrl": "https://i.postimg.cc/L5NbHK25/Chat-GPT-Image-27-de-abr-de-2026-05-18-31.png",
+      "imageHint": "marriage banner"
     }
   ]
 }
