@@ -34,7 +34,7 @@ export default function FunnelSteps() {
         question="Você já tentou alguma dessas soluções para melhorar seu casamento?" 
         options={["Já tentei conversar, mas não melhorou", "Já tenteim procurar ajuda e aconselhamento", "Nunca tentamos nada, ele não da brechas", "Não sei mais o que fazer"]} 
       />;
-      case 5: return <ContentPage />;
+      case 5: return <ContentPage imageUrl="https://i.postimg.cc/436wfkQ0/Modele-essa-imagem-202604270518.jpg" />;
       case 6: return <MultiSelectPage 
         question="Como você descreveria seu casamento hoje?"
         options={[
