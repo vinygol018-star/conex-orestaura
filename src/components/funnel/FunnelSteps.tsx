@@ -73,6 +73,7 @@ export default function FunnelSteps() {
         headline="Estes problemas podem levar qualquer casamento ao adultério e divórcio..."
         text="Estudos mostram que até 65% dos homens e 55% das mulheres já foram infiéis, e a desconexão conjugal cresce, especialmente em casamentos com menos de cinco anos. Priorizar Deus e fortalecer o relacionamento são essenciais para evitar essas estatísticas."
         cta="Continuar"
+        imageUrl="https://i.postimg.cc/FHL780jn/Modele-essa-imagem-202604270532.jpg"
       />;
       case 11: return <QuestionPage 
         question="Ele ameaça sair de casa, ou de fato, já saiu?" 
