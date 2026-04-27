@@ -24,16 +24,16 @@ export default function LandingPage() {
         />
       </div>
 
-      {/* Texto Superior */}
+      {/* Novo Título de Impacto */}
       <h1 
-        className="font-semibold text-[#000000] leading-tight px-2"
-        style={{ fontSize: '18px', marginBottom: '12px' }}
+        className="font-bold text-[#000000] leading-tight px-4 uppercase tracking-tight"
+        style={{ fontSize: '22px', marginBottom: '20px' }}
       >
-        Para se tornar confiante e irresistível só é necessário esses 21 passos bíblicos
+        DESCUBRA COMO SALVAR SEU CASAMENTO, RESPONDENDO AO TESTE
       </h1>
 
       {/* Imagem Central (Guia) */}
-      <div className="w-full px-2" style={{ marginTop: '16px', marginBottom: '16px' }}>
+      <div className="w-full px-2" style={{ marginTop: '8px', marginBottom: '32px' }}>
         <img 
           src={guideImage?.imageUrl || "https://i.postimg.cc/Hkb2p1pp/Chat-GPT-Image-27-de-abr-de-2026-04-58-46.png"} 
           alt="Guia 21 Passos"
@@ -43,13 +43,7 @@ export default function LandingPage() {
         />
       </div>
 
-      {/* Texto Inferior */}
-      <p 
-        className="text-[#333333] px-4 leading-relaxed"
-        style={{ fontSize: '16px', marginTop: '12px', marginBottom: '24px' }}
-      >
-        Aprenda o PASSO A PASSO prático bíblico para se tornar a mulher sábia, confiante e irresistível e salvar seu casamento! - Provérbios 14:1
-      </p>
+      {/* Texto inferior removido conforme solicitação */}
 
       {/* CTA Button */}
       <div className="w-full pt-4">
