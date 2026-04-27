@@ -13,7 +13,7 @@ export default function LandingPage() {
   return (
     <div className="flex-1 flex flex-col items-center justify-center space-y-2 py-6 text-center">
       {/* Imagem de Topo (Banner) */}
-      <div className="w-full px-2 mb-10">
+      <div className="w-full px-2 mb-8">
         <img 
           src={bannerImage?.imageUrl || "https://i.postimg.cc/L5NbHK25/Chat-GPT-Image-27-de-abr-de-2026-05-18-31.png"} 
           alt="Banner Principal"
@@ -23,12 +23,12 @@ export default function LandingPage() {
         />
       </div>
 
-      {/* Título de Impacto */}
+      {/* Título de Impacto - Estilo Fino e Menor conforme solicitado */}
       <h1 
-        className="font-bold text-[#000000] leading-tight px-4 uppercase tracking-tight"
-        style={{ fontSize: '24px', marginBottom: '40px' }}
+        className="text-[#374151] uppercase tracking-tight leading-relaxed px-6"
+        style={{ fontSize: '15px', fontWeight: '400', marginBottom: '32px' }}
       >
-        DESCUBRA COMO SALVAR SEU CASAMENTO, RESPONDENDO AO TESTE
+        RESPONDA AO <span className="font-bold text-[#111111]">TESTE GRATUITO</span> E DESCUBRA COMO SALVAR SEU CASAMENTO.
       </h1>
 
       {/* CTA Button */}
